@@ -6,19 +6,17 @@ const development = {
   database: process.env.DB_DATABASE,
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,
-  dialect: process.env.DB_DIALECT
+  dialect: process.env.DB_DIALECT,
 };
-
-module.exports = { development }
-
-require('dotenv').config();
 
 const production = {
   use_env_variable: "POSTGRES_URL",
   dialect: "postgres",
+  dialectModule: require("pg"),
   dialectOptions: {
     ssl: {
-      rejectUnauthorized: true,
+      require: true,
+      rejectUnauthorized: false,
     },
   },
 };
